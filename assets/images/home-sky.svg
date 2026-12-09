@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="466" viewBox="0 0 390 466" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Dynamic sky &#194;&#183; 9:41 AM &#194;&#183; Consumer &#194;&#183; solar home &#226;&#134;&#146; charger &#226;&#134;&#146; EV scooter">
+<path id="Sky gradient" d="M390 0H0V454H390V0Z" fill="url(#paint0_linear_0_194)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_194" x1="195" y1="0" x2="195" y2="454" gradientUnits="userSpaceOnUse">
+<stop stop-color="#69A9D5"/>
+<stop offset="0.24" stop-color="#99CCE5"/>
+<stop offset="0.48" stop-color="#C8E5E9"/>
+<stop offset="0.64" stop-color="#AECBD2"/>
+<stop offset="0.8" stop-color="#526F82"/>
+<stop offset="1" stop-color="#0E0E0E"/>
+</linearGradient>
+</defs>
+</svg>

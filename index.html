@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0E0E" />
+    <title>Buzz — solar energy trading</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Reusable SVG icons -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <g fill="currentColor">
+          <circle cx="12" cy="5" r="1.6" />
+          <circle cx="12" cy="12" r="1.6" />
+          <circle cx="12" cy="19" r="1.6" />
+        </g>
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </g>
+      </symbol>
+      <symbol id="i-translate" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5h7M7.5 5c0 4-2 7-4.5 9M5 9c0 2 2.5 4 5 4" />
+          <path d="M13 20l4-9 4 9M14.5 17h5" />
+        </g>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7" />
+      </symbol>
+    </svg>
+
+    <main class="app">
+      <!-- ===== Splash ===== -->
+      <section class="screen screen--splash is-active" data-screen="splash">
+        <img class="splash__house" src="assets/images/splash-hero.webp" alt="" />
+        <div class="splash__top-fade"></div>
+        <div class="splash__bottom-fade"></div>
+        <img class="splash__wordmark" src="assets/images/buzz-wordmark.png" alt="buzz" />
+        <div class="splash__footer">
+          <h1 class="splash__headline">A smarter way to buy and sell solar energy.</h1>
+          <button class="btn btn--primary" data-nav="login">Get Started</button>
+        </div>
+      </section>
+
+      <!-- ===== Login ===== -->
+      <section class="screen screen--login" data-screen="login">
+        <div class="topnav topnav--both">
+          <button class="iconbtn" data-nav="splash" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+          <button class="iconbtn" id="openOptions" aria-label="More options">
+            <svg class="icon"><use href="#i-more" /></svg>
+          </button>
+        </div>
+        <div class="pad form">
+          <h2 class="form__title form__title--regular">Enter phone number</h2>
+          <div class="phone-field">
+            <div class="phone-field__country">
+              <span class="flag">🇮🇳</span>
+              <span class="phone-field__code">+91</span>
+            </div>
+            <input
+              class="phone-field__input"
+              id="phoneInput"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              placeholder="12345 67890"
+              maxlength="11"
+            />
+          </div>
+        </div>
+        <div class="pad login__footer">
+          <button class="btn btn--primary" id="loginContinue" data-nav="verify" disabled>Continue</button>
+          <p class="consent">
+            By proceeding, you agree to our <b>Terms &amp; Conditions</b> and<br />
+            <b>Privacy Policy</b>
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== Verify / OTP ===== -->
+      <section class="screen screen--verify" data-screen="verify">
+        <div class="topnav topnav--both">
+          <button class="iconbtn" data-nav="login" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+          <button class="iconbtn" aria-label="More options">
+            <svg class="icon"><use href="#i-more" /></svg>
+          </button>
+        </div>
+        <div class="pad form form--verify">
+          <div class="verify__instructions">
+            <h2 class="form__title">Verify your phone number</h2>
+            <div>
+              <p class="muted-14">Enter the 6 digit code we sent to</p>
+              <div class="verify__phone">
+                <span id="verifyPhone">9876543210</span>
+                <button class="iconbtn-sm" data-nav="login" aria-label="Edit number">
+                  <svg class="icon icon--14"><use href="#i-edit" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="otp" id="otp">
+            <div class="otp__cells" id="otpCells">
+              <div class="otp__cell"></div>
+              <div class="otp__cell"></div>
+              <div class="otp__cell"></div>
+              <div class="otp__cell"></div>
+              <div class="otp__cell"></div>
+              <div class="otp__cell"></div>
+            </div>
+            <div class="otp__feedback">
+              <span id="resendText" class="muted-14-sec">Resend code in 00:30</span>
+              <span id="invalidText" class="otp__invalid" hidden>Invalid code</span>
+            </div>
+            <input id="otpInput" class="otp__input" inputmode="numeric" maxlength="6" aria-label="OTP code" />
+          </div>
+        </div>
+        <div class="pad verify__footer">
+          <button class="btn btn--primary" id="verifyBtn" data-nav="name" disabled>Verify</button>
+        </div>
+      </section>
+
+      <!-- ===== Sign up · Name ===== -->
+      <section class="screen screen--name" data-screen="name">
+        <div class="topnav topnav--back">
+          <button class="iconbtn" data-nav="verify" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+        </div>
+        <div class="pad grow-between">
+          <div class="stack-24">
+            <div class="register__header">
+              <h2 class="form__title">What should we call you?</h2>
+              <p class="muted-16-sec">This is how you'll appear on BUZZ.</p>
+            </div>
+            <input class="field" id="nameInput" placeholder="Full name" autocomplete="name" />
+          </div>
+          <button class="btn btn--primary" id="nameContinue" data-nav="email" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- ===== Sign up · Email ===== -->
+      <section class="screen screen--email" data-screen="email">
+        <div class="topnav topnav--back">
+          <button class="iconbtn" data-nav="name" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+        </div>
+        <div class="pad grow-between">
+          <div class="stack-24">
+            <div class="register__header">
+              <h2 class="form__title" id="emailGreeting">Nice to meet you</h2>
+              <p class="muted-16-sec">Add your email to get receipts and account updates.</p>
+            </div>
+            <input
+              class="field"
+              id="emailInput"
+              type="email"
+              inputmode="email"
+              placeholder="Email"
+              autocomplete="email"
+            />
+          </div>
+          <button class="btn btn--primary" id="emailContinue" data-nav="select" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- ===== Select ===== -->
+      <section class="screen screen--select" data-screen="select">
+        <div class="topnav topnav--back">
+          <button class="iconbtn" data-nav="email" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+        </div>
+        <div class="pad grow-between">
+          <div class="stack-24">
+            <div class="select__header">
+              <h2 class="form__title">What brings you to buzz?</h2>
+              <p class="muted-16-sec">Pick the option that best fits your energy goals.</p>
+            </div>
+            <div class="cards" id="cards">
+              <button class="card is-selected" data-card="sell" type="button">
+                <span class="card__text">
+                  <span class="card__title">Sell Energy</span>
+                  <span class="card__desc">Sell the solar energy you don't use and earn from it.</span>
+                </span>
+                <img class="card__img" src="assets/images/illus-sell.png" alt="" />
+              </button>
+              <button class="card" data-card="buy" type="button">
+                <span class="card__text">
+                  <span class="card__title">Buy Energy</span>
+                  <span class="card__desc">Buy renewable energy from people who have extra.</span>
+                </span>
+                <img class="card__img" src="assets/images/illus-buy.png" alt="" />
+              </button>
+              <button class="card" data-card="both" type="button">
+                <span class="card__text">
+                  <span class="card__title">Both</span>
+                  <span class="card__desc">Balance your energy needs by buying when you need it and selling your excess.</span>
+                </span>
+                <img class="card__img" src="assets/images/illus-both.png" alt="" />
+              </button>
+            </div>
+          </div>
+          <button class="btn btn--primary" data-nav="loading">Continue</button>
+        </div>
+      </section>
+
+      <!-- ===== Loading (Setting up your home) ===== -->
+      <section class="screen screen--loading" data-screen="loading">
+        <div class="loading">
+          <div class="loading__burst-wrap">
+            <img class="loading__glow" src="assets/images/loading-glow.svg" alt="" />
+            <img class="loading__burst" src="assets/images/loading-burst.svg" alt="" />
+          </div>
+          <p class="loading__text">Setting up your home</p>
+        </div>
+      </section>
+
+      <!-- ===== Home ===== -->
+      <section class="screen screen--home" data-screen="home">
+        <div class="home-scroll">
+          <!-- hero -->
+          <div class="home-hero">
+            <img class="home-hero__sky" src="assets/images/home-sky.svg" alt="" />
+            <img class="home-hero__suntraj" src="assets/images/home-suntraj.svg" alt="" />
+            <img class="home-hero__house" src="assets/images/home-house.png" alt="" />
+            <div class="home-logo" aria-hidden="true">
+              <img class="home-logo__ring" src="assets/images/logo-ring.svg" alt="" />
+              <img class="home-logo__disc" src="assets/images/logo-disc.svg" alt="" />
+              <span class="home-logo__mark"><img src="assets/images/logo-kazam.png" alt="buzz" /></span>
+            </div>
+          </div>
+
+          <!-- new user content -->
+          <div class="home-content">
+            <!-- Location prompt -->
+            <div class="lp-card">
+              <div class="lp-card__row">
+                <img class="lp-card__icon" src="assets/images/ic-sun.svg" alt="" />
+                <div class="lp-card__txt">
+                  <p class="lp-card__title">See today's solar forecast</p>
+                  <p class="lp-card__sub">We use your area's weather to estimate what your panels can generate today.</p>
+                </div>
+              </div>
+              <button class="btn btn--primary">Use my location</button>
+            </div>
+
+            <!-- Today's market -->
+            <div class="mkt-card">
+              <div class="mkt-card__head">
+                <span class="mkt-card__label">TODAY'S MARKET</span>
+                <span class="mkt-card__status"><i class="dot dot--green"></i>Open till 6 PM</span>
+              </div>
+              <div class="mkt-card__stats">
+                <div class="mkt-stat">
+                  <span class="mkt-stat__val">₹7.80</span>
+                  <span class="mkt-stat__cap">per unit avg. selling price</span>
+                </div>
+                <div class="mkt-stat">
+                  <span class="mkt-stat__val mkt-stat__val--green">₹8.50</span>
+                  <span class="mkt-stat__cap">per unit top price today</span>
+                </div>
+              </div>
+              <div class="mkt-card__foot">
+                <span class="mkt-card__lock">
+                  <img class="icon--14" src="assets/images/ic-lock.svg" alt="" />Buy &amp; sell after setup
+                </span>
+                <span class="mkt-card__link">View market →</span>
+              </div>
+            </div>
+
+            <!-- Setup checklist -->
+            <div class="setup-card">
+              <div class="setup-card__head">
+                <span class="setup-card__title">Start selling your surplus</span>
+                <span class="setup-card__count">1 of 3</span>
+              </div>
+              <div class="setup-card__progress">
+                <i class="is-on"></i><i></i><i></i>
+              </div>
+              <div class="setup-card__steps">
+                <div class="step">
+                  <img class="step__done" src="assets/images/ic-done.svg" alt="done" />
+                  <div class="step__txt">
+                    <p class="step__t step__t--muted">Choose your role</p>
+                    <p class="step__s">Prosumer</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <span class="step__num">2</span>
+                  <div class="step__txt">
+                    <p class="step__t">Link electricity connection</p>
+                    <p class="step__s">DISCOM + consumer number</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <span class="step__num">3</span>
+                  <div class="step__txt">
+                    <p class="step__t">Verify KYC &amp; bank</p>
+                    <p class="step__s">Upload energy credentials</p>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn--primary">Set up trading account</button>
+            </div>
+
+            <!-- brand / tagline -->
+            <div class="home-bottom">
+              <img class="home-grid" src="assets/images/home-grid.svg" alt="" />
+              <div class="home-tagline">
+                <p>A new way to move<br /><span class="accent">ENERGY.</span></p>
+              </div>
+              <div class="home-burst"><img src="assets/images/home-starburst.svg" alt="" /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- bottom nav -->
+        <nav class="home-nav">
+          <button class="navitem is-active" type="button">
+            <img src="assets/images/nav-house.svg" alt="" /><span>Home</span>
+          </button>
+          <button class="navitem" type="button">
+            <img src="assets/images/nav-cart.svg" alt="" /><span>Market</span>
+          </button>
+          <button class="navitem" type="button">
+            <img src="assets/images/nav-receipt.svg" alt="" /><span>Orders</span>
+          </button>
+          <button class="navitem" type="button">
+            <img src="assets/images/nav-user.svg" alt="" /><span>Profile</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ===== Bottom sheets ===== -->
+      <div class="sheet-layer" id="sheetLayer" hidden>
+        <div class="sheet-backdrop" data-close-sheet></div>
+
+        <!-- Options -->
+        <div class="sheet" id="sheet-options" hidden>
+          <div class="sheet__handle"></div>
+          <div class="options">
+            <button class="option" id="toLanguage" type="button">
+              <span class="option__left">
+                <span class="badge"><svg class="icon icon--20"><use href="#i-translate" /></svg></span>
+                <span>Change Language</span>
+              </span>
+              <svg class="icon icon--dim"><use href="#i-chevron-right" /></svg>
+            </button>
+            <div class="option__divider"></div>
+            <button class="option" data-close-sheet type="button">
+              <span class="option__left">
+                <span class="badge"><svg class="icon icon--20"><use href="#i-help" /></svg></span>
+                <span>Help</span>
+              </span>
+              <svg class="icon icon--dim"><use href="#i-chevron-right" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div class="sheet" id="sheet-language" hidden>
+          <div class="sheet__head">
+            <div class="sheet__head-row">
+              <svg class="icon icon--34"><use href="#i-translate" /></svg>
+              <button class="iconbtn" data-close-sheet aria-label="Close">
+                <svg class="icon"><use href="#i-close" /></svg>
+              </button>
+            </div>
+            <h3 class="sheet__title">Change Language</h3>
+          </div>
+          <div class="lang-grid" id="langGrid">
+            <button class="lang is-selected" data-lang="en" data-native="English" data-en="English" type="button">
+              <span class="lang__top"><span class="lang__native">English</span><span class="lang__radio"></span></span>
+              <span class="lang__en">English</span>
+            </button>
+            <button class="lang" data-lang="hi" data-native="हिंदी" data-en="Hindi" type="button">
+              <span class="lang__top"><span class="lang__native">हिंदी</span><span class="lang__radio"></span></span>
+              <span class="lang__en">Hindi</span>
+            </button>
+            <button class="lang" data-lang="kn" data-native="ಕನ್ನಡ" data-en="Kannada" type="button">
+              <span class="lang__top"><span class="lang__native">ಕನ್ನಡ</span><span class="lang__radio"></span></span>
+              <span class="lang__en">Kannada</span>
+            </button>
+            <button class="lang" data-lang="ta" data-native="தமிழ்" data-en="Tamil" type="button">
+              <span class="lang__top"><span class="lang__native">தமிழ்</span><span class="lang__radio"></span></span>
+              <span class="lang__en">Tamil</span>
+            </button>
+            <button class="lang" data-lang="mr" data-native="मराठी" data-en="Marathi" type="button">
+              <span class="lang__top"><span class="lang__native">मराठी</span><span class="lang__radio"></span></span>
+              <span class="lang__en">Marathi</span>
+            </button>
+            <button class="lang" data-lang="te" data-native="తెలుగు" data-en="Telugu" type="button">
+              <span class="lang__top"><span class="lang__native">తెలుగు</span><span class="lang__radio"></span></span>
+              <span class="lang__en">Telugu</span>
+            </button>
+          </div>
+          <button class="btn btn--primary sheet__done" id="languageDone">Done</button>
+        </div>
+
+        <!-- Confirmation -->
+        <div class="sheet" id="sheet-confirm" hidden>
+          <div class="confirm">
+            <svg class="icon icon--36"><use href="#i-translate" /></svg>
+            <p class="confirm__text" id="confirmText"></p>
+          </div>
+          <div class="confirm__actions">
+            <button class="btn btn--primary" id="confirmKeep">Keep English</button>
+            <button class="linkbtn" id="confirmChange">Change Language</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
