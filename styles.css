@@ -89,7 +89,8 @@ h4 {
   position: relative;
   max-width: 430px;
   margin: 0 auto;
-  min-height: 100dvh;
+  min-height: 100vh; /* fallback */
+  min-height: 100svh; /* floor to the always-visible height; taller screens grow past it */
   background: var(--bg);
   overflow: hidden;
 }
@@ -1570,7 +1571,8 @@ h4 {
 .screen--setup.is-active {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: 100vh; /* fallback */
+  height: 100svh; /* small viewport: keeps the sticky footer visible under a phone's browser toolbar */
   min-height: 0;
   background: var(--bg);
 }
@@ -1644,7 +1646,10 @@ h4 {
 /* intro */
 .su-hero {
   display: block;
-  width: 100%;
+  /* break out of the .su-scroll 24px gutters so the illustration is full-bleed */
+  width: calc(100% + 48px);
+  margin: 0 -24px;
+  max-width: none;
   height: auto;
 }
 .su-navfloat {
