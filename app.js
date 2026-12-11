@@ -293,7 +293,7 @@
     const cards = Array.from(document.querySelectorAll('.screen--su-docs .su-doc[data-doc]'));
     const done = cards.length > 0 && cards.every((c) => c.classList.contains('is-uploaded'));
     const cont = $('#suDocsContinue');
-    if (cont) cont.disabled = !done;
+    if (cont) cont.disabled = false;
     // once both docs are in, tuck away the "how to" steps (matches 399-34695)
     const howto = $('#suHowto');
     if (howto) howto.classList.toggle('is-open', !done);
@@ -393,7 +393,11 @@
       });
     });
   }
-  if (ssGen) ssGen.addEventListener('input', refreshLive);
+  if (ssGen)
+    ssGen.addEventListener('input', () => {
+      refreshLive();
+      if (ssSave) ssSave.disabled = ssGen.value.trim().length === 0 && !selectedChip();
+    });
   if (addPanel) addPanel.addEventListener('click', resetSolar);
   if (ssSave)
     ssSave.addEventListener('click', () => {
@@ -405,9 +409,8 @@
 
   // ---- login ----
   phoneInput.addEventListener('input', () => {
-    phoneInput.value = phoneInput.value.replace(/[^0-9 ]/g, '');
-    state.phone = phoneInput.value.replace(/\D/g, '');
-    loginContinue.disabled = state.phone.length !== 10;
+    state.phone = phoneInput.value.trim();
+    loginContinue.disabled = phoneInput.value.trim().length === 0;
   });
 
   // ---- OTP ----
@@ -419,7 +422,7 @@
       cells[i].classList.toggle('is-filled', !!ch);
       cells[i].classList.toggle('is-active', i === state.otp.length);
     }
-    verifyBtn.disabled = state.otp.length !== 6;
+    verifyBtn.disabled = state.otp.length === 0;
   }
   function resetOtp() {
     state.otp = '';
@@ -429,7 +432,7 @@
     renderOtp();
   }
   otpInput.addEventListener('input', () => {
-    state.otp = otpInput.value.replace(/\D/g, '').slice(0, 6);
+    state.otp = otpInput.value.slice(0, 6);
     otpInput.value = state.otp;
     otp.classList.remove('has-error');
     invalidText.hidden = true;
@@ -474,11 +477,10 @@
   // ---- sign up: name, then email ----
   nameInput.addEventListener('input', () => {
     state.name = nameInput.value;
-    nameContinue.disabled = nameInput.value.trim().length < 2;
+    nameContinue.disabled = nameInput.value.trim().length === 0;
   });
   emailInput.addEventListener('input', () => {
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
-    emailContinue.disabled = !ok;
+    emailContinue.disabled = emailInput.value.trim().length === 0;
   });
 
   // ---- select cards ----
