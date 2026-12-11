@@ -89,7 +89,8 @@ h4 {
   position: relative;
   max-width: 430px;
   margin: 0 auto;
-  min-height: 100dvh;
+  min-height: 100vh; /* fallback */
+  min-height: 100svh; /* floor to the always-visible height; taller screens grow past it */
   background: var(--bg);
   overflow: hidden;
 }
@@ -1570,7 +1571,8 @@ h4 {
 .screen--setup.is-active {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: 100vh; /* fallback */
+  height: 100svh; /* small viewport: keeps the sticky footer visible under a phone's browser toolbar */
   min-height: 0;
   background: var(--bg);
 }
