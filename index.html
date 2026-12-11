@@ -48,6 +48,24 @@
       <symbol id="i-check" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7" />
       </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M8 8l4-4 4 4M5 16v2a2 2 0 002 2h10a2 2 0 002-2v-2" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h3.9a2 2 0 011.6.8l.9 1.2H19a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M8 11l4 4 4-4M5 18v1a2 2 0 002 2h10a2 2 0 002-2v-1" />
+      </symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2l1.6 5.4a4 4 0 002.9 2.9L22 12l-5.5 1.6a4 4 0 00-2.9 2.9L12 22l-1.6-5.5a4 4 0 00-2.9-2.9L2 12l5.5-1.7a4 4 0 002.9-2.9z" />
+      </symbol>
     </svg>
 
     <main class="app">
@@ -155,8 +173,8 @@
         <div class="pad grow-between">
           <div class="stack-24">
             <div class="register__header">
-              <h2 class="form__title">What should we call you?</h2>
-              <p class="muted-16-sec">This is how you'll appear on BUZZ.</p>
+              <h2 class="form__title">Welcome to BUZZ!</h2>
+              <p class="muted-16-sec">What should we call you?</p>
             </div>
             <input class="field" id="nameInput" placeholder="Full name" autocomplete="name" />
           </div>
@@ -247,13 +265,20 @@
         <div class="home-scroll">
           <!-- hero -->
           <div class="home-hero">
-            <img class="home-hero__sky" src="assets/images/home-sky.svg" alt="" />
+            <div class="home-hero__sky" aria-hidden="true"></div>
+            <div class="home-hero__stars" aria-hidden="true"></div>
             <img class="home-hero__suntraj" src="assets/images/home-suntraj.svg" alt="" />
-            <img class="home-hero__house" src="assets/images/home-house.png" alt="" />
-            <div class="home-logo" aria-hidden="true">
+            <span class="home-hero__sun" aria-hidden="true"></span>
+            <img class="home-hero__house home-hero__house--day" src="assets/images/home-house.png" alt="" />
+            <img class="home-hero__house home-hero__house--evening" src="assets/images/home-house-evening.png" alt="" />
+            <div class="home-logo" id="homeLogo" role="button" tabindex="0" aria-label="Open buzz stories">
               <img class="home-logo__ring" src="assets/images/logo-ring.svg" alt="" />
               <img class="home-logo__disc" src="assets/images/logo-disc.svg" alt="" />
               <span class="home-logo__mark"><img src="assets/images/logo-kazam.png" alt="buzz" /></span>
+            </div>
+            <div class="home-weather" aria-hidden="true">
+              <span>32°C</span>
+              <span>Sunny</span>
             </div>
           </div>
 
@@ -268,7 +293,103 @@
                   <p class="lp-card__sub">We use your area's weather to estimate what your panels can generate today.</p>
                 </div>
               </div>
-              <button class="btn btn--primary">Use my location</button>
+              <button class="btn btn--primary" id="useLocation" type="button">Use my location</button>
+            </div>
+
+            <!-- Solar estimate (shown after location is set) -->
+            <div class="solar-estimate">
+              <p class="se__label">TODAY'S SOLAR ESTIMATE</p>
+              <p class="se__value"><span class="se__num">≈13</span><span class="se__units">units</span></p>
+              <p class="se__sub">for a typical 3 kW rooftop</p>
+              <button class="se__add" id="addPanel" data-nav="su-solar" type="button">
+                <svg class="se__add__stroke" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="seStroke" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#f04a54" stop-opacity="0.55" />
+                      <stop offset="1" stop-color="#276ef1" stop-opacity="0.55" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="100%" height="100%" rx="24" ry="24" fill="none"
+                        stroke="url(#seStroke)" stroke-width="1" stroke-dasharray="6 4" />
+                </svg>
+                <img src="assets/images/ic-plus.svg" alt="" />
+                <span>Add your panel size</span>
+              </button>
+              <p class="se__market"><i class="dot dot--green"></i>Market open till 6 PM</p>
+            </div>
+
+            <!-- Prosumer dashboard (after trading account is activated) -->
+            <div class="home-pro">
+              <!-- Tomorrow's energy forecast -->
+              <div class="fc-card">
+                <svg class="fc-card__stroke" viewBox="0 0 342 263" preserveAspectRatio="none" aria-hidden="true"><rect x="0.75" y="0.75" width="340.5" height="261.5" rx="19.25" ry="19.25" /></svg>
+                <div class="fc-card__head">
+                  <span class="fc-card__label">TOMORROW'S ENERGY</span>
+                  <span class="fc-chip"><svg class="fc-chip__ic"><use href="#i-spark" /></svg>Smart Forecast</span>
+                </div>
+                <div class="fc-card__row">
+                  <div class="fc-stat">
+                    <p class="fc-stat__val">6.8<span class="fc-stat__u">units</span></p>
+                    <p class="fc-stat__cap">Predicted surplus</p>
+                  </div>
+                  <div class="fc-stat fc-stat--end">
+                    <p class="fc-stat__val fc-stat__val--gold">₹33</p>
+                    <p class="fc-stat__cap">Potential earnings</p>
+                  </div>
+                </div>
+                <div class="fc-card__div"></div>
+                <div class="fc-card__price">
+                  <span class="fc-card__pricecap">Suggested selling price</span>
+                  <span class="fc-card__priceval">₹7.80/unit</span>
+                </div>
+                <button class="btn btn--primary" type="button">Review &amp; Sell</button>
+              </div>
+
+              <!-- Earnings -->
+              <div class="pro-sec">
+                <p class="pro-sec__label">Earnings</p>
+                <div class="earn-card">
+                  <p class="earn-card__total"><span class="earn-card__amt">₹734</span>earned in November</p>
+                  <div class="earn-card__div"></div>
+                  <div class="earn-card__stats">
+                    <div class="earn-stat"><p class="earn-stat__val">86 units</p><p class="earn-stat__cap">Sold</p></div>
+                    <div class="earn-stat"><p class="earn-stat__val">24</p><p class="earn-stat__cap">Trades</p></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent orders -->
+              <div class="pro-sec">
+                <div class="pro-sec__head">
+                  <p class="pro-sec__label">Recent Orders</p>
+                  <span class="pro-sec__link">View All</span>
+                </div>
+                <div class="ord-card">
+                  <div class="ord-row">
+                    <span class="ord-row__ic"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Sold 3.3 units</p><p class="ord-row__d">Today</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt">₹28</p><span class="ord-chip ord-chip--settling">Settling</span></div>
+                  </div>
+                  <div class="ord-row__div"></div>
+                  <div class="ord-row">
+                    <span class="ord-row__ic ord-row__ic--green"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Sold 4.0 units</p><p class="ord-row__d">Yesterday</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt ord-row__amt--green">+₹34</p><span class="ord-chip ord-chip--done">Completed</span></div>
+                  </div>
+                  <div class="ord-row__div"></div>
+                  <div class="ord-row">
+                    <span class="ord-row__ic ord-row__ic--green"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Sold 2.8 units</p><p class="ord-row__d">8 Nov</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt ord-row__amt--green">+₹24</p><span class="ord-chip ord-chip--done">Completed</span></div>
+                  </div>
+                  <div class="ord-row__div"></div>
+                  <div class="ord-row">
+                    <span class="ord-row__ic ord-row__ic--green"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Sold 2.8 units</p><p class="ord-row__d">7 Nov</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt ord-row__amt--green">+₹24</p><span class="ord-chip ord-chip--done">Completed</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Today's market -->
@@ -327,12 +448,12 @@
                   </div>
                 </div>
               </div>
-              <button class="btn btn--primary">Set up trading account</button>
+              <button class="btn btn--primary" id="setupStart" data-nav="su-intro">Set up trading account</button>
             </div>
 
             <!-- brand / tagline -->
             <div class="home-bottom">
-              <img class="home-grid" src="assets/images/home-grid.svg" alt="" />
+              <div class="home-grid" aria-hidden="true"></div>
               <div class="home-tagline">
                 <p>A new way to move<br /><span class="accent">ENERGY.</span></p>
               </div>
@@ -343,7 +464,7 @@
 
         <!-- bottom nav -->
         <nav class="home-nav">
-          <button class="navitem is-active" type="button">
+          <button class="navitem is-active" type="button" data-nav="home">
             <img src="assets/images/nav-house.svg" alt="" /><span>Home</span>
           </button>
           <button class="navitem" type="button">
@@ -352,13 +473,385 @@
           <button class="navitem" type="button">
             <img src="assets/images/nav-receipt.svg" alt="" /><span>Orders</span>
           </button>
-          <button class="navitem" type="button">
+          <button class="navitem" type="button" data-nav="profile">
             <img src="assets/images/nav-user.svg" alt="" /><span>Profile</span>
           </button>
         </nav>
       </section>
 
+      <!-- ===== Profile ===== -->
+      <section class="screen screen--profile" data-screen="profile">
+        <div class="profile-content">
+          <!-- profile card -->
+          <button class="pf-card" type="button">
+            <span class="pf-avatar">HJ</span>
+            <span class="pf-id">
+              <span class="pf-name">Harshit Jain</span>
+              <span class="pf-phone">+91 98765 43210</span>
+              <span class="pf-chips">
+                <span class="pf-chip pf-chip--role">Prosumer</span>
+                <span class="pf-chip pf-chip--disco">BESCOM</span>
+              </span>
+            </span>
+            <img class="pf-chev pf-chev--lg" src="assets/images/pf-chevron-lg.svg" alt="" />
+          </button>
+
+          <!-- menu -->
+          <div class="pf-menu">
+            <button class="pf-row" type="button">
+              <span class="pf-ic"><img src="assets/images/pf-sun.svg" alt="" /></span>
+              <span class="pf-row__label">Solar setup</span>
+              <img class="pf-chev" src="assets/images/pf-chevron.svg" alt="" />
+            </button>
+            <div class="pf-divider"></div>
+            <button class="pf-row" type="button">
+              <span class="pf-ic"><img src="assets/images/pf-card.svg" alt="" /></span>
+              <span class="pf-row__label">Manage payments</span>
+              <img class="pf-chev" src="assets/images/pf-chevron.svg" alt="" />
+            </button>
+            <div class="pf-divider"></div>
+            <button class="pf-row" type="button">
+              <span class="pf-ic"><img src="assets/images/pf-translate.svg" alt="" /></span>
+              <span class="pf-row__label">Language</span>
+              <img class="pf-chev" src="assets/images/pf-chevron.svg" alt="" />
+            </button>
+            <div class="pf-divider"></div>
+            <button class="pf-row" type="button">
+              <span class="pf-ic"><img src="assets/images/pf-bell.svg" alt="" /></span>
+              <span class="pf-row__label">Notifications</span>
+              <img class="pf-chev" src="assets/images/pf-chevron.svg" alt="" />
+            </button>
+            <div class="pf-divider"></div>
+            <button class="pf-row" type="button">
+              <span class="pf-ic"><img src="assets/images/pf-help.svg" alt="" /></span>
+              <span class="pf-row__label">Help &amp; support</span>
+              <img class="pf-chev" src="assets/images/pf-chevron.svg" alt="" />
+            </button>
+          </div>
+
+          <!-- log out -->
+          <button class="pf-logout" type="button" data-nav="splash">
+            <img class="pf-logout__ic" src="assets/images/pf-signout.svg" alt="" />
+            <span class="pf-logout__label">Log out</span>
+            <img class="pf-chev" src="assets/images/pf-chevron.svg" alt="" />
+          </button>
+
+          <p class="pf-version">BUZZ by Kazam · Version 1.0.0</p>
+        </div>
+
+        <!-- bottom nav -->
+        <nav class="home-nav profile-nav">
+          <button class="navitem" type="button" data-nav="home">
+            <img src="assets/images/nav-house-line.svg" alt="" /><span>Home</span>
+          </button>
+          <button class="navitem" type="button">
+            <img src="assets/images/nav-cart.svg" alt="" /><span>Market</span>
+          </button>
+          <button class="navitem" type="button">
+            <img src="assets/images/nav-receipt.svg" alt="" /><span>Orders</span>
+          </button>
+          <button class="navitem is-active" type="button" data-nav="profile">
+            <img src="assets/images/nav-user-fill.svg" alt="" /><span>Profile</span>
+          </button>
+        </nav>
+      </section>
+
       <!-- ===== Bottom sheets ===== -->
+      <!-- ===== Set up trading account · Intro ===== -->
+      <section class="screen screen--setup screen--su-intro" data-screen="su-intro">
+        <div class="su-navfloat">
+          <button class="iconbtn" data-nav="home" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+        </div>
+        <div class="su-scroll">
+          <img class="su-hero" src="assets/images/setup-hero.png" alt="" />
+          <div class="su-head">
+            <h2 class="su-head__t">Set up your trading account</h2>
+            <p class="su-head__s">3 quick steps · about 3 minutes</p>
+          </div>
+          <div class="su-stepper">
+            <span class="su-step is-active"><i>1</i>Details</span>
+            <span class="su-stepline"></span>
+            <span class="su-step"><i>2</i>Documents</span>
+            <span class="su-stepline"></span>
+            <span class="su-step"><i>3</i>Review</span>
+          </div>
+          <div class="su-group">
+            <p class="su-label">I want to</p>
+            <div class="su-options">
+              <button class="su-opt" data-trade="buy" type="button">
+                <span class="su-opt__top">
+                  <img class="su-opt__ic" src="assets/images/su-buy.svg" alt="" />
+                  <span class="su-radio"></span>
+                </span>
+                <span class="su-opt__t">Buy energy</span>
+                <span class="su-opt__s">Consumer account</span>
+              </button>
+              <button class="su-opt is-selected" data-trade="sell" type="button">
+                <span class="su-opt__top">
+                  <img class="su-opt__ic" src="assets/images/su-sell.svg" alt="" />
+                  <span class="su-radio"></span>
+                </span>
+                <span class="su-opt__t">Sell energy</span>
+                <span class="su-opt__s">Prosumer account</span>
+              </button>
+            </div>
+          </div>
+          <div class="su-group">
+            <p class="su-label su-label--sm">Keep these handy</p>
+            <div class="su-handy">
+              <div class="su-handy__row">
+                <img class="su-handy__ic" src="assets/images/su-gen.svg" alt="" />
+                <div>
+                  <p class="su-handy__t" id="suHandy1t">Your latest solar generation bill</p>
+                  <p class="su-handy__s" id="suHandy1s">Has your prosumer number</p>
+                </div>
+              </div>
+              <div class="su-handy__row">
+                <img class="su-handy__ic" src="assets/images/su-vc.svg" alt="" />
+                <div>
+                  <p class="su-handy__t">Utility VC from your DISCOM</p>
+                  <p class="su-handy__s">Digital proof of your connection</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="su-foot">
+          <button class="btn btn--primary" data-nav="su-details">Let's start</button>
+        </div>
+      </section>
+
+      <!-- ===== Set up · Step 1 · Details ===== -->
+      <section class="screen screen--setup screen--su-details" data-screen="su-details">
+        <div class="su-top">
+          <button class="iconbtn" data-nav="su-intro" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+          <span class="su-steplabel">Step 1 of 3</span>
+        </div>
+        <div class="su-progress"><i class="is-on"></i><i></i><i></i></div>
+        <div class="su-scroll">
+          <div class="su-head">
+            <h2 class="su-head__t">Your details</h2>
+            <p class="su-head__s">Just the basics to get you started.</p>
+          </div>
+          <div class="su-fields">
+            <div class="su-acct">
+              <div class="su-acct__top">
+                <span class="su-acct__avatar">HJ</span>
+                <div class="su-acct__id">
+                  <p class="su-acct__name">Harshit Jain</p>
+                  <p class="su-acct__meta">harshitjain@gmail.com</p>
+                  <p class="su-acct__meta">+91 12345 67890</p>
+                </div>
+              </div>
+              <div class="su-acct__foot">
+                <span class="su-acct__note">From your sign-up · not right?</span>
+                <span class="su-acct__edit">Edit in Profile</span>
+              </div>
+            </div>
+            <div class="su-field">
+              <span class="su-field__lab">Electricity provider (DISCOM)</span>
+              <button class="su-inp su-inp--btn" id="suProviderField" type="button">
+                <span id="suProviderVal" class="su-inp__ph">Select your provider</span>
+                <img class="su-inp__trail su-inp__trail--chev" src="assets/images/su-chevdown.svg" alt="" />
+              </button>
+              <span class="su-hint"><img src="assets/images/su-info.svg" alt="" /><span id="suDiscomHint">It's printed at the top of your electricity bill</span></span>
+            </div>
+            <div class="su-field" id="suConsumerField">
+              <span class="su-field__lab">Consumer account number</span>
+              <div class="su-inp" id="suConsumerInp"><span class="su-inp__ph">0123456789</span></div>
+              <span class="su-hint su-hint--link">Where do I find this?<img src="assets/images/su-arrow.svg" alt="" /></span>
+            </div>
+          </div>
+        </div>
+        <div class="su-foot">
+          <button class="btn btn--primary" data-nav="su-docs" id="suDetailsContinue" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- ===== Set up · Step 2 · Documents ===== -->
+      <section class="screen screen--setup screen--su-docs" data-screen="su-docs">
+        <div class="su-top">
+          <button class="iconbtn" data-nav="su-details" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+          <span class="su-steplabel">Step 2 of 3</span>
+        </div>
+        <div class="su-progress"><i class="is-on"></i><i class="is-on"></i><i></i></div>
+        <div class="su-scroll">
+          <div class="su-head">
+            <h2 class="su-head__t">Add your documents</h2>
+            <p class="su-head__s" id="suDocsSub">We use these to verify your solar connection with BESCOM.</p>
+          </div>
+          <div class="su-doc" data-doc data-doctitle="Utility VC" data-file="bescom_utility_vc.json">
+            <div class="su-doc__row">
+              <img class="su-doc__ic" src="assets/images/su-vc.svg" alt="" />
+              <span class="su-doc__name">Utility VC</span>
+              <button class="su-upload" data-upload type="button"><svg class="su-upload__ic"><use href="#i-upload" /></svg><span>Upload</span></button>
+              <img class="su-doc__check" src="assets/images/su-checkcircle.svg" alt="Uploaded" />
+            </div>
+            <div class="su-doc__file">
+              <div class="su-doc__filetxt">
+                <p class="su-doc__fname">bescom_utility_vc.json</p>
+                <p class="su-doc__fmeta">Uploaded · 1.2 MB</p>
+              </div>
+              <button class="su-doc__trash" data-trash type="button" aria-label="Remove file"><svg class="icon icon--20"><use href="#i-trash" /></svg></button>
+            </div>
+          </div>
+          <div class="su-doc" data-doc data-doctitle="Generation Receipt" data-file="solar_generation_report.pdf">
+            <div class="su-doc__row">
+              <img class="su-doc__ic" src="assets/images/su-gen.svg" alt="" />
+              <span class="su-doc__name" id="suDoc2Name">Generation Receipt</span>
+              <button class="su-upload" data-upload type="button"><svg class="su-upload__ic"><use href="#i-upload" /></svg><span>Upload</span></button>
+              <img class="su-doc__check" src="assets/images/su-checkcircle.svg" alt="Uploaded" />
+            </div>
+            <div class="su-doc__file">
+              <div class="su-doc__filetxt">
+                <p class="su-doc__fname" id="suDoc2File">solar_generation_report.pdf</p>
+                <p class="su-doc__fmeta">Uploaded · 1.2 MB</p>
+              </div>
+              <button class="su-doc__trash" data-trash type="button" aria-label="Remove file"><svg class="icon icon--20"><use href="#i-trash" /></svg></button>
+            </div>
+          </div>
+          <div class="su-howto is-open" id="suHowto">
+            <div class="su-howto__head" id="suHowtoHead">
+              <p>How to get your Utility VC</p>
+              <img class="su-howto__chev" src="assets/images/su-chevdown.svg" alt="" />
+            </div>
+            <div class="su-howto__body">
+              <div class="su-howto__step"><span class="su-howto__num">1</span><p>Open the BESCOM app or website</p></div>
+              <div class="su-howto__step"><span class="su-howto__num">2</span><p>Go to Documents → Utility VC</p></div>
+              <div class="su-howto__step"><span class="su-howto__num">3</span><p>Download it and add it here</p></div>
+            </div>
+          </div>
+          <div class="su-secnote">
+            <img src="assets/images/su-lock.svg" alt="" />
+            <p>Encrypted and shared only with BESCOM to verify you</p>
+          </div>
+        </div>
+        <div class="su-foot">
+          <button class="btn btn--primary" data-nav="su-review" id="suDocsContinue" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- ===== Set up · Step 3 · Review ===== -->
+      <section class="screen screen--setup screen--su-review" data-screen="su-review">
+        <div class="su-top">
+          <button class="iconbtn" data-nav="su-docs" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+          <span class="su-steplabel">Step 3 of 3</span>
+        </div>
+        <div class="su-progress"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></div>
+        <div class="su-scroll">
+          <div class="su-head">
+            <h2 class="su-head__t">Review and activate</h2>
+            <p class="su-head__s">Check your details. You can edit anything before activating.</p>
+          </div>
+          <div class="su-rev">
+            <div class="su-rev__head"><span class="su-rev__label">YOUR DETAILS</span><span class="su-rev__edit" data-nav="su-details">Edit</span></div>
+            <div class="su-rev__row"><span class="su-rev__k">Name</span><span class="su-rev__v">Harshit Jain</span></div>
+            <div class="su-rev__row"><span class="su-rev__k">Email</span><span class="su-rev__v">harshitjain@gmail.com</span></div>
+          </div>
+          <div class="su-rev">
+            <div class="su-rev__head"><span class="su-rev__label">ELECTRICITY CONNECTION</span><span class="su-rev__edit" data-nav="su-details">Edit</span></div>
+            <div class="su-rev__row"><span class="su-rev__k">DISCOM</span><span class="su-rev__v" id="suRevDiscom">BESCOM</span></div>
+            <div class="su-rev__row"><span class="su-rev__k">Consumer no.</span><span class="su-rev__v">7834 2190 56</span></div>
+          </div>
+          <div class="su-rev">
+            <div class="su-rev__head"><span class="su-rev__label">DOCUMENTS</span><span class="su-rev__edit" data-nav="su-docs">Edit</span></div>
+            <div class="su-rev__row"><span class="su-rev__k">Utility VC</span><span class="su-rev__v su-rev__v--ok">Verified ✓</span></div>
+            <div class="su-rev__row"><span class="su-rev__k" id="suRevDoc2">Generation Bill</span><span class="su-rev__v su-rev__v--ok">Added ✓</span></div>
+          </div>
+          <div class="su-consent">
+            <button class="su-check" id="suConsent" role="checkbox" aria-checked="true" aria-label="Agree to terms" type="button"><img src="assets/images/su-tick.svg" alt="" /></button>
+            <p id="suConsentText">I agree to the BUZZ trading terms and allow BESCOM to share my solar generation and meter data for settlement.</p>
+          </div>
+        </div>
+        <div class="su-foot">
+          <button class="btn btn--primary" data-nav="su-done" id="suActivate">Activate account</button>
+        </div>
+      </section>
+
+      <!-- ===== Set up · Done ===== -->
+      <section class="screen screen--setup screen--su-done" data-screen="su-done">
+        <div class="su-scroll">
+          <div class="su-done">
+            <img class="su-done__ill" src="assets/images/su-success.svg" alt="" />
+            <p class="su-done__t">You're all set!</p>
+            <p class="su-done__s" id="suDoneSub">Your trading account is active. You can now sell your extra solar energy to homes near you.</p>
+            <div class="su-next">
+              <p class="su-next__label">WHAT'S NEXT</p>
+              <div class="su-next__row">
+                <img src="assets/images/su-checkcircle.svg" alt="" />
+                <div><p class="su-next__t" id="suNext1t">List tomorrow's surplus</p><p class="su-next__d" id="suNext1d">Market is open till 6 PM</p></div>
+              </div>
+              <div class="su-next__row">
+                <img src="assets/images/su-checkcircle.svg" alt="" />
+                <div><p class="su-next__t" id="suNext2t">Watch your earnings grow</p><p class="su-next__d" id="suNext2d">Get paid for every unit you sell</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="su-foot">
+          <button class="btn btn--primary" id="suGoHome" data-nav="home">Go to Home</button>
+        </div>
+      </section>
+
+      <!-- ===== Add your solar setup (panel size) ===== -->
+      <section class="screen screen--setup screen--su-solar" data-screen="su-solar">
+        <div class="su-top">
+          <button class="iconbtn" data-nav="home" aria-label="Back">
+            <svg class="icon icon--30"><use href="#i-chevron-left" /></svg>
+          </button>
+        </div>
+        <div class="su-scroll">
+          <div class="su-head">
+            <h2 class="su-head__t">Add your solar setup</h2>
+            <p class="su-head__s">Tell us your system size so we can forecast for your rooftop.</p>
+          </div>
+
+          <div class="ss-group">
+            <p class="ss-label">System size</p>
+            <div class="ss-chips" id="ssChips">
+              <button class="ss-chip" data-kw="1" type="button">1 kW</button>
+              <button class="ss-chip" data-kw="2" type="button">2 kW</button>
+              <button class="ss-chip" data-kw="3" type="button">3 kW</button>
+              <button class="ss-chip" data-kw="4" type="button">4 kW</button>
+              <button class="ss-chip" data-kw="5" type="button">5 kW</button>
+              <button class="ss-chip" data-kw="7.5" type="button">7.5 kW</button>
+              <button class="ss-chip" data-kw="10" type="button">10 kW</button>
+              <button class="ss-chip" data-kw="" type="button">Other</button>
+            </div>
+            <p class="ss-info"><img src="assets/images/su-info.svg" alt="" />It's on your installation invoice or inverter label</p>
+          </div>
+
+          <div class="ss-group">
+            <p class="ss-label ss-label--row">Yesterday's generation<span class="ss-opt">Optional</span></p>
+            <div class="ss-input">
+              <input id="ssGen" type="text" inputmode="decimal" placeholder="e.g. 18.5" aria-label="Yesterday's generation" />
+              <span class="ss-input__unit">units</span>
+            </div>
+            <p class="ss-hint">Makes your forecast more accurate · find it in your solar app</p>
+          </div>
+
+          <div class="ss-live" id="ssLive" hidden>
+            <img class="ss-live__ic" src="assets/images/su-sun-gold.svg" alt="" />
+            <div class="ss-live__txt">
+              <p class="ss-live__cap">Today's estimate for you</p>
+              <p class="ss-live__val"><span id="ssLiveNum">≈22</span><span class="ss-live__sub" id="ssLiveSub">units · 5 kW rooftop</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="su-foot su-foot--solar">
+          <button class="btn btn--primary" id="ssSave" disabled>Continue</button>
+          <p class="ss-foot__note">You can change this anytime in Profile → Solar setup</p>
+        </div>
+      </section>
+
       <div class="sheet-layer" id="sheetLayer" hidden>
         <div class="sheet-backdrop" data-close-sheet></div>
 
@@ -435,6 +928,103 @@
             <button class="linkbtn" id="confirmChange">Change Language</button>
           </div>
         </div>
+
+        <!-- Electricity provider -->
+        <div class="sheet sheet--provider" id="sheet-provider" hidden>
+          <div class="sheet__handle"></div>
+          <h3 class="sheet__title">Select your electricity provider</h3>
+          <div class="sheet__search">
+            <img src="assets/images/su-search.svg" alt="" />
+            <input type="text" placeholder="Search provider" aria-label="Search provider" />
+          </div>
+          <div class="su-provlist" id="suProvList">
+            <button class="su-prov is-selected" data-prov="BESCOM" type="button">
+              <span class="su-prov__txt">
+                <p class="su-prov__n">BESCOM</p>
+                <p class="su-prov__s">Bangalore Electricity Supply Company</p>
+              </span>
+              <span class="su-prov__near">Near you</span>
+              <span class="su-prov__radio"></span>
+            </button>
+            <div class="su-prov__div"></div>
+            <p class="su-prov__all">ALL PROVIDERS</p>
+            <button class="su-prov" data-prov="TPDDL" type="button">
+              <span class="su-prov__txt">
+                <p class="su-prov__n">TPDDL</p>
+                <p class="su-prov__s">Tata Power Delhi Distribution</p>
+              </span>
+              <span class="su-prov__radio"></span>
+            </button>
+            <button class="su-prov" data-prov="BSES Rajdhani" type="button">
+              <span class="su-prov__txt">
+                <p class="su-prov__n">BSES Rajdhani</p>
+                <p class="su-prov__s">South &amp; West Delhi</p>
+              </span>
+              <span class="su-prov__radio"></span>
+            </button>
+            <button class="su-prov" data-prov="MSEDCL" type="button">
+              <span class="su-prov__txt">
+                <p class="su-prov__n">MSEDCL</p>
+                <p class="su-prov__s">Maharashtra</p>
+              </span>
+              <span class="su-prov__radio"></span>
+            </button>
+          </div>
+          <button class="btn btn--primary sheet__done" id="suProviderConfirm">Confirm</button>
+        </div>
+
+        <!-- Upload document options -->
+        <div class="sheet sheet--upload" id="sheet-upload" hidden>
+          <div class="sheet__handle"></div>
+          <h3 class="sheet__title" id="suUploadTitle">Add your Utility VC</h3>
+          <div class="up-opts">
+            <button class="up-opt" data-upload-pick type="button">
+              <span class="up-opt__ic"><svg class="icon icon--24"><use href="#i-download" /></svg></span>
+              <span class="up-opt__txt">
+                <span class="up-opt__t">Get it from BESCOM<span class="up-opt__badge">Fastest</span></span>
+                <span class="up-opt__s">Sign in to BESCOM and we'll fetch it</span>
+              </span>
+              <svg class="icon icon--dim"><use href="#i-chevron-right" /></svg>
+            </button>
+            <div class="up-opt__div"></div>
+            <button class="up-opt" data-upload-pick type="button">
+              <span class="up-opt__ic"><svg class="icon icon--24"><use href="#i-folder" /></svg></span>
+              <span class="up-opt__txt">
+                <span class="up-opt__t">Choose a file</span>
+                <span class="up-opt__s">From your phone's storage</span>
+              </span>
+              <svg class="icon icon--dim"><use href="#i-chevron-right" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- ===== Stories (Instagram-style) ===== -->
+      <div class="stories" id="stories" hidden>
+        <div class="stories__media" id="storiesMedia">
+          <img class="stories__img" src="assets/images/story-1.webp" alt="" />
+          <img class="stories__img" src="assets/images/story-2.webp" alt="" />
+          <img class="stories__img" src="assets/images/story-3.webp" alt="" />
+          <img class="stories__img" src="assets/images/story-4.webp" alt="" />
+          <img class="stories__img" src="assets/images/story-5.webp" alt="" />
+        </div>
+        <div class="stories__shade"></div>
+        <div class="stories__bar">
+          <div class="stories__progress" id="storiesProgress"></div>
+          <div class="stories__head">
+            <span class="stories__brand">
+              <span class="stories__brandmark">
+                <img src="assets/images/logo-disc.svg" alt="" />
+                <img class="stories__brandmark-k" src="assets/images/logo-kazam.png" alt="" />
+              </span>
+              <span class="stories__brandname">buzz</span>
+            </span>
+            <button class="stories__close" id="storiesClose" type="button" aria-label="Close stories">
+              <svg class="icon icon--30"><use href="#i-close" /></svg>
+            </button>
+          </div>
+        </div>
+        <button class="stories__tap stories__tap--prev" id="storyPrev" type="button" aria-label="Previous story"></button>
+        <button class="stories__tap stories__tap--next" id="storyNext" type="button" aria-label="Next story"></button>
       </div>
     </main>
 

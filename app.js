@@ -11,6 +11,10 @@
     otp: '',
     name: '',
     role: 'sell',
+    tradeRole: 'sell',
+    provider: 'BESCOM',
+    panelKw: null,
+    panelEst: null,
     language: { code: 'en', native: 'English', en: 'English' },
   };
 
@@ -56,6 +60,32 @@
       clearTimeout(loadingTimer);
       resetAll();
     },
+    'su-intro'() {
+      applyTradeRole();
+      resetScroll('su-intro');
+    },
+    'su-details'() {
+      applyTradeRole();
+      resetScroll('su-details');
+    },
+    'su-docs'() {
+      applyTradeRole();
+      resetScroll('su-docs');
+    },
+    'su-review'() {
+      applyTradeRole();
+      resetScroll('su-review');
+    },
+    'su-done'() {
+      applyTradeRole();
+      resetScroll('su-done');
+    },
+    'su-solar'() {
+      resetScroll('su-solar');
+    },
+    home() {
+      applySky();
+    },
   };
 
   function navigate(name) {
@@ -70,6 +100,308 @@
       navigate(el.dataset.nav);
     });
   });
+
+  // ---- home: set location → show solar estimate + weather ----
+  const useLocation = $('#useLocation');
+  const homeScreen = document.querySelector('.screen--home');
+  if (useLocation) {
+    useLocation.addEventListener('click', () => homeScreen.classList.add('is-located'));
+  }
+
+  // ---- home: time-of-day sky + prosumer dashboard after trading setup ----
+  function timeOfDay(h) {
+    if (h >= 5 && h < 10) return 'morning';
+    if (h >= 10 && h < 16) return 'day';
+    if (h >= 16 && h < 19) return 'evening';
+    return 'night';
+  }
+  // TEMP: pin the home to the evening version for now (per design 333-24149).
+  // Set FORCE_TOD = null to restore the real time-of-day behaviour.
+  const FORCE_TOD = 'evening';
+  function applySky() {
+    if (!homeScreen) return;
+    const h = new Date().getHours();
+    const tod = FORCE_TOD || timeOfDay(h);
+    homeScreen.classList.remove('sky-morning', 'sky-day', 'sky-evening', 'sky-night');
+    homeScreen.classList.add('sky-' + tod);
+    const weatherLabels = {
+      morning: 'Partially Cloudy',
+      day: 'Sunny',
+      evening: 'Partially Cloudy',
+      night: 'Clear',
+    };
+    const wl = homeScreen.querySelector('.home-weather span:last-child');
+    if (wl) wl.textContent = weatherLabels[tod];
+    const marketOpen = FORCE_TOD ? tod !== 'night' : h >= 6 && h < 18;
+    homeScreen.querySelectorAll('.se__market').forEach((m) => {
+      m.innerHTML = marketOpen
+        ? '<i class="dot dot--green"></i>Market open till 6 PM'
+        : '<i class="dot dot--red"></i>Market closed · opens 6 AM';
+    });
+  }
+  function activateHome() {
+    if (!homeScreen) return;
+    homeScreen.classList.add('is-located', 'is-panelset', 'is-activated');
+    const num = homeScreen.querySelector('.se__num');
+    if (num) num.textContent = '≈8.4';
+    applySky();
+  }
+  const suGoHome = $('#suGoHome');
+  if (suGoHome) suGoHome.addEventListener('click', activateHome);
+  applySky();
+
+  // ---- set up trading account flow ----
+  const TRADE = {
+    sell: {
+      handy1t: 'Your latest solar generation bill',
+      handy1s: 'Has your prosumer number',
+      discomHint: "It's printed at the top of your electricity bill",
+      docsSub: 'We use these to verify your solar connection with BESCOM.',
+      doc2: 'Generation Receipt',
+      doc2File: 'solar_generation_report.pdf',
+      consent:
+        'I agree to the BUZZ trading terms and allow BESCOM to share my solar generation and meter data for settlement.',
+      doneSub:
+        'Your trading account is active. You can now sell your extra solar energy to homes near you.',
+      next1t: 'List tomorrow’s surplus',
+      next1d: 'Market is open till 6 PM',
+      next2t: 'Watch your earnings grow',
+      next2d: 'Get paid for every unit you sell',
+    },
+    buy: {
+      handy1t: 'Your latest electricity bill',
+      handy1s: 'Has your consumer number',
+      discomHint: "It's printed at the top of your electricity bill",
+      docsSub: 'We use these to verify your connection with BESCOM.',
+      doc2: 'Consumption Bill',
+      doc2File: 'electricity_bill.pdf',
+      consent:
+        'I agree to the BUZZ trading terms and allow BESCOM to share my consumption and meter data for settlement.',
+      doneSub:
+        'Your trading account is active. You can now buy cheaper green energy from homes near you.',
+      next1t: 'Request tomorrow’s energy',
+      next1d: 'Market is open till 6 PM',
+      next2t: 'Watch your savings grow',
+      next2d: 'Pay less for every unit you buy',
+    },
+  };
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+  function applyTradeRole() {
+    const t = TRADE[state.tradeRole] || TRADE.sell;
+    setText('suHandy1t', t.handy1t);
+    setText('suHandy1s', t.handy1s);
+    setText('suDiscomHint', t.discomHint);
+    setText('suDocsSub', t.docsSub);
+    setText('suDoc2Name', t.doc2);
+    setText('suRevDoc2', t.doc2);
+    setText('suDoc2File', t.doc2File);
+    setText('suConsentText', t.consent);
+    setText('suDoneSub', t.doneSub);
+    setText('suNext1t', t.next1t);
+    setText('suNext1d', t.next1d);
+    setText('suNext2t', t.next2t);
+    setText('suNext2d', t.next2d);
+  }
+  function resetScroll(name) {
+    const sc = document.querySelector('[data-screen="' + name + '"] .su-scroll');
+    if (sc) sc.scrollTop = 0;
+  }
+  function resetSetup() {
+    state.tradeRole = 'sell';
+    state.provider = 'BESCOM';
+    document
+      .querySelectorAll('.su-opt')
+      .forEach((o) => o.classList.toggle('is-selected', o.dataset.trade === 'sell'));
+    const pv = $('#suProviderVal');
+    if (pv) {
+      pv.textContent = 'Select your provider';
+      pv.classList.add('su-inp__ph');
+    }
+    const ci = $('#suConsumerInp');
+    if (ci) ci.innerHTML = '<span class="su-inp__ph">0123456789</span>';
+    const dc = $('#suDetailsContinue');
+    if (dc) dc.disabled = true;
+    document
+      .querySelectorAll('#suProvList .su-prov')
+      .forEach((p) => p.classList.toggle('is-selected', p.dataset.prov === 'BESCOM'));
+    pendingProvider = 'BESCOM';
+    document
+      .querySelectorAll('.screen--su-docs .su-doc[data-doc]')
+      .forEach((c) => c.classList.remove('is-uploaded'));
+    pendingUploadCard = null;
+    const doc = $('#suDocsContinue');
+    if (doc) doc.disabled = true;
+    const howto = $('#suHowto');
+    if (howto) howto.classList.add('is-open');
+    const consent = $('#suConsent');
+    if (consent) consent.setAttribute('aria-checked', 'true');
+    const act = $('#suActivate');
+    if (act) act.disabled = false;
+    applyTradeRole();
+  }
+
+  // intro: Buy / Sell toggle
+  document.querySelectorAll('.su-opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.su-opt').forEach((o) => o.classList.remove('is-selected'));
+      opt.classList.add('is-selected');
+      state.tradeRole = opt.dataset.trade;
+      applyTradeRole();
+    });
+  });
+
+  // fresh start when opening from home
+  const setupStart = $('#setupStart');
+  if (setupStart) setupStart.addEventListener('click', resetSetup);
+
+  // details: provider picker sheet
+  let pendingProvider = 'BESCOM';
+  const providerField = $('#suProviderField');
+  if (providerField) providerField.addEventListener('click', () => openSheet('sheet-provider'));
+  document.querySelectorAll('#suProvList .su-prov').forEach((p) => {
+    p.addEventListener('click', () => {
+      document
+        .querySelectorAll('#suProvList .su-prov')
+        .forEach((x) => x.classList.remove('is-selected'));
+      p.classList.add('is-selected');
+      pendingProvider = p.dataset.prov;
+    });
+  });
+  const providerConfirm = $('#suProviderConfirm');
+  if (providerConfirm)
+    providerConfirm.addEventListener('click', () => {
+      state.provider = pendingProvider;
+      const pv = $('#suProviderVal');
+      pv.textContent = pendingProvider;
+      pv.classList.remove('su-inp__ph');
+      const ci = $('#suConsumerInp');
+      if (ci)
+        ci.innerHTML =
+          '7834 2190 56<img class="su-inp__trail su-inp__trail--check" src="assets/images/su-check.svg" alt="" />';
+      $('#suDetailsContinue').disabled = false;
+      setText('suRevDiscom', pendingProvider);
+      closeSheet();
+    });
+
+  // documents: upload picker sheet + uploaded state
+  let pendingUploadCard = null;
+  function refreshDocsContinue() {
+    const cards = Array.from(document.querySelectorAll('.screen--su-docs .su-doc[data-doc]'));
+    const done = cards.length > 0 && cards.every((c) => c.classList.contains('is-uploaded'));
+    const cont = $('#suDocsContinue');
+    if (cont) cont.disabled = !done;
+    // once both docs are in, tuck away the "how to" steps (matches 399-34695)
+    const howto = $('#suHowto');
+    if (howto) howto.classList.toggle('is-open', !done);
+  }
+  document.querySelectorAll('.screen--su-docs .su-doc[data-doc] [data-upload]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      pendingUploadCard = btn.closest('.su-doc');
+      setText('suUploadTitle', 'Add your ' + (pendingUploadCard.dataset.doctitle || 'document'));
+      openSheet('sheet-upload');
+    });
+  });
+  document.querySelectorAll('#sheet-upload [data-upload-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (pendingUploadCard) pendingUploadCard.classList.add('is-uploaded');
+      pendingUploadCard = null;
+      refreshDocsContinue();
+      closeSheet();
+    });
+  });
+  document.querySelectorAll('.screen--su-docs .su-doc[data-doc] [data-trash]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.su-doc');
+      if (card) card.classList.remove('is-uploaded');
+      refreshDocsContinue();
+    });
+  });
+  const howtoHead = $('#suHowtoHead');
+  if (howtoHead)
+    howtoHead.addEventListener('click', () => $('#suHowto').classList.toggle('is-open'));
+
+  // review: consent checkbox
+  const consentBtn = $('#suConsent');
+  if (consentBtn)
+    consentBtn.addEventListener('click', () => {
+      const on = consentBtn.getAttribute('aria-checked') === 'true';
+      consentBtn.setAttribute('aria-checked', String(!on));
+      $('#suActivate').disabled = on;
+    });
+
+  // ---- add solar setup (panel size) ----
+  const UNITS_PER_KW = 4.4;
+  const ssChips = $('#ssChips');
+  const ssGen = $('#ssGen');
+  const ssLive = $('#ssLive');
+  const ssLiveNum = $('#ssLiveNum');
+  const ssLiveSub = $('#ssLiveSub');
+  const ssSave = $('#ssSave');
+  const addPanel = $('#addPanel');
+  const seNum = document.querySelector('.solar-estimate .se__num');
+
+  function genValue() {
+    const n = parseFloat(((ssGen && ssGen.value) || '').replace(/[^0-9.]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+  function estimateFor(chip) {
+    const raw = chip.dataset.kw;
+    if (raw) {
+      return { num: Math.round(parseFloat(raw) * UNITS_PER_KW), sub: 'units · ' + raw + ' kW rooftop' };
+    }
+    const gen = genValue();
+    return { num: gen > 0 ? Math.round(gen) : 18, sub: 'units · your rooftop' };
+  }
+  function selectedChip() {
+    return ssChips ? ssChips.querySelector('.ss-chip.is-selected') : null;
+  }
+  function refreshLive() {
+    const chip = selectedChip();
+    if (!chip) return;
+    const e = estimateFor(chip);
+    ssLiveNum.textContent = '≈' + e.num;
+    ssLiveSub.textContent = e.sub;
+    state.panelEst = e.num;
+  }
+  function resetSolar() {
+    state.panelKw = null;
+    state.panelEst = null;
+    if (ssChips) ssChips.querySelectorAll('.ss-chip').forEach((c) => c.classList.remove('is-selected'));
+    if (ssGen) ssGen.value = '';
+    if (ssLive) ssLive.hidden = true;
+    if (ssSave) {
+      ssSave.disabled = true;
+      ssSave.textContent = 'Continue';
+    }
+    resetScroll('su-solar');
+  }
+
+  if (ssChips) {
+    ssChips.querySelectorAll('.ss-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        ssChips.querySelectorAll('.ss-chip').forEach((c) => c.classList.remove('is-selected'));
+        chip.classList.add('is-selected');
+        state.panelKw = chip.dataset.kw;
+        refreshLive();
+        ssLive.hidden = false;
+        ssSave.disabled = false;
+        ssSave.textContent = 'Save solar setup';
+      });
+    });
+  }
+  if (ssGen) ssGen.addEventListener('input', refreshLive);
+  if (addPanel) addPanel.addEventListener('click', resetSolar);
+  if (ssSave)
+    ssSave.addEventListener('click', () => {
+      if (ssSave.disabled) return;
+      if (seNum) seNum.textContent = '≈' + (state.panelEst != null ? state.panelEst : 13);
+      homeScreen.classList.add('is-located', 'is-panelset');
+      navigate('home');
+    });
 
   // ---- login ----
   phoneInput.addEventListener('input', () => {
@@ -160,7 +492,7 @@
 
   // ---- bottom sheets ----
   const sheetLayer = $('#sheetLayer');
-  const SHEET_IDS = ['sheet-options', 'sheet-language', 'sheet-confirm'];
+  const SHEET_IDS = ['sheet-options', 'sheet-language', 'sheet-confirm', 'sheet-provider', 'sheet-upload'];
 
   function openSheet(id) {
     sheetLayer.hidden = false;
@@ -228,7 +560,131 @@
     emailContinue.disabled = true;
     resetOtp();
     document.querySelectorAll('.card').forEach((c, i) => c.classList.toggle('is-selected', i === 0));
+    document
+      .querySelector('.screen--home')
+      .classList.remove('is-located', 'is-panelset', 'is-activated');
+    if (seNum) seNum.textContent = '≈13';
+    resetSolar();
+    resetSetup();
   }
+
+  // ---- stories (Instagram-style) ----
+  (function initStories() {
+    const stories = $('#stories');
+    const media = $('#storiesMedia');
+    const progress = $('#storiesProgress');
+    if (!stories || !media || !progress) return;
+    const imgs = Array.from(media.querySelectorAll('.stories__img'));
+    const count = imgs.length;
+    let cur = 0;
+    let holdTimer = null;
+    let holding = false;
+    let suppressClick = false;
+
+    // build one progress segment per story
+    for (let i = 0; i < count; i++) {
+      const seg = document.createElement('div');
+      seg.className = 'stories__seg';
+      seg.innerHTML = '<i></i>';
+      progress.appendChild(seg);
+    }
+    const segs = Array.from(progress.children);
+
+    function render() {
+      imgs.forEach((im, i) => im.classList.toggle('is-active', i === cur));
+      segs.forEach((seg, i) => {
+        const fill = seg.querySelector('i');
+        seg.classList.remove('is-active', 'is-done');
+        fill.style.animation = 'none';
+        void fill.offsetWidth; // reflow so the fill animation restarts cleanly
+        if (i < cur) {
+          seg.classList.add('is-done');
+        } else if (i === cur) {
+          fill.style.animation = '';
+          seg.classList.add('is-active');
+        }
+      });
+    }
+    function go(i) {
+      if (i >= count) {
+        close();
+        return;
+      }
+      cur = Math.max(0, i);
+      render();
+    }
+    function open() {
+      cur = 0;
+      stories.hidden = false;
+      stories.classList.remove('is-paused');
+      render();
+      document.addEventListener('keydown', onKey);
+    }
+    function close() {
+      stories.hidden = true;
+      stories.classList.remove('is-paused');
+      segs.forEach((seg) => {
+        seg.classList.remove('is-active', 'is-done');
+        seg.querySelector('i').style.animation = 'none';
+      });
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) {
+      if (e.key === 'ArrowRight') go(cur + 1);
+      else if (e.key === 'ArrowLeft') go(cur - 1);
+      else if (e.key === 'Escape') close();
+    }
+
+    // auto-advance when the active bar fills
+    progress.addEventListener('animationend', (e) => {
+      if (e.animationName === 'storyFill') go(cur + 1);
+    });
+
+    // open from the home logo
+    const logo = $('#homeLogo');
+    if (logo) {
+      logo.addEventListener('click', open);
+      logo.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    }
+    $('#storiesClose').addEventListener('click', close);
+
+    // tap zones: left = previous, right = next
+    $('#storyNext').addEventListener('click', () => {
+      if (suppressClick) return;
+      go(cur + 1);
+    });
+    $('#storyPrev').addEventListener('click', () => {
+      if (suppressClick) return;
+      go(cur - 1);
+    });
+
+    // press-and-hold anywhere to pause
+    stories.addEventListener('pointerdown', () => {
+      holding = false;
+      holdTimer = setTimeout(() => {
+        holding = true;
+        stories.classList.add('is-paused');
+      }, 200);
+    });
+    function endHold() {
+      clearTimeout(holdTimer);
+      if (holding) {
+        stories.classList.remove('is-paused');
+        suppressClick = true;
+        setTimeout(() => {
+          suppressClick = false;
+        }, 60);
+        holding = false;
+      }
+    }
+    window.addEventListener('pointerup', endHold);
+    window.addEventListener('pointercancel', endHold);
+  })();
 
   renderOtp();
 })();

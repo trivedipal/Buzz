@@ -33,6 +33,24 @@ starburst) → **home dashboard**. The kebab (⋮) on the login/OTP screens open
 **Change Language**, which leads to the language grid and a confirmation sheet.
 The buzz logo on the home screen is decorative (not clickable).
 
+On the home dashboard, tapping the **buzz logo** (top‑left) opens a set of
+**Instagram‑style stories** — 5 full‑screen slides with auto‑advancing progress
+bars, tap left/right to go back/forward, press‑and‑hold to pause, and an ✕ (or
+the last slide) to close. **Use my location** switches the hero into its
+location‑set state (centred solar estimate + weather label). **Set up trading
+account** opens the account‑setup flow: an intro with a **Buy energy /
+Sell energy** toggle, then **Step 1 Details** (name/email, an electricity‑provider
+picker sheet, and consumer number), **Step 2 Documents** (upload the two docs,
+with a "how to get your Utility VC" accordion), **Step 3 Review & activate**
+(summary + consent), and a **You're all set!** screen. The toggle branches the
+flow: **Sell** is the prosumer variant (Generation Bill, "sell your surplus"
+copy) and **Buy** is the consumer variant (Consumption Bill, "buy cheaper green
+energy" copy). **Go to Home** returns to the dashboard.
+
+From the bottom tab bar, **Profile** opens the profile screen (account card,
+settings menu, and **Log out**, which returns to the splash and restarts the
+demo); **Home** returns to the dashboard. Market and Orders are not built yet.
+
 ## Mock behaviour
 
 - Any **10‑digit** phone number enables **Continue**.
