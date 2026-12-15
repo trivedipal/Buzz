@@ -635,11 +635,24 @@ h4 {
   transition: background 0.6s ease;
 }
 /* time-of-day skies */
-.screen--home.sky-morning .home-hero__sky {
-  background: linear-gradient(180deg, #3c5f68 0%, #2a4a53 36%, #14232a 68%, #0e0e0e 96%);
-}
 .screen--home.sky-day .home-hero__sky {
-  background: linear-gradient(180deg, #5793c8 0%, #3869a0 38%, #1b3350 70%, #0e0e0e 96%);
+  /* exact vertical gradient sampled from design 328-21165 */
+  background: linear-gradient(
+    180deg,
+    #69a9d5 0%,
+    #81badd 11%,
+    #9acce5 23%,
+    #b2d9e7 34%,
+    #c6e3e8 46%,
+    #bcdadf 52%,
+    #b1ced5 58%,
+    #9ab7c0 64%,
+    #7693a2 69%,
+    #536f83 75%,
+    #3e525f 81%,
+    #27333a 87%,
+    #0e0e0e 95%
+  );
 }
 .screen--home.sky-evening .home-hero__sky {
   background: linear-gradient(
@@ -656,33 +669,38 @@ h4 {
 .screen--home.sky-night .home-hero__sky {
   background: linear-gradient(180deg, #121f3b 0%, #0d1628 44%, #0b1019 72%, #0e0e0e 96%);
 }
-/* sun — rides the trajectory, position shifts with time */
+/* sun — a shaded 3D sphere that rests ON the horizon arc (design 266/333-24149) */
 .home-hero__sun {
   position: absolute;
-  width: 44px;
-  height: 44px;
+  width: 7.1%; /* ~27px at a 390-wide hero, matching the design disc */
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff1c2 0%, #ffc95a 55%, rgba(245, 166, 35, 0) 72%);
-  box-shadow: 0 0 44px 14px rgba(255, 220, 140, 0.4);
+  /* highlight to the upper-left, warming to amber at the lower-right */
+  background: radial-gradient(
+    circle at 38% 34%,
+    #fff4d6 0%,
+    #ffe6a0 30%,
+    #ffce68 55%,
+    #f3a82d 84%,
+    #ed9a1b 100%
+  );
+  box-shadow: 0 0 20px 5px rgba(255, 201, 110, 0.4);
   z-index: 1;
   display: none;
   transform: translate(-50%, -50%);
-  transition: left 0.6s ease, top 0.6s ease;
+  transition: left 0.6s ease, top 0.6s ease, width 0.6s ease;
 }
-.screen--home.sky-morning .home-hero__sun {
-  display: block;
-  left: 28%;
-  top: 26%;
-}
+/* centre sits on the arc; the arc passes through the sun's lower third */
 .screen--home.sky-day .home-hero__sun {
   display: block;
-  left: 50%;
-  top: 18%;
+  left: 29%;
+  top: 25.3%; /* centre sits on the arc; the arc crosses the sun's middle */
 }
 .screen--home.sky-evening .home-hero__sun {
   display: block;
-  left: 72%;
-  top: 26%;
+  left: 66.5%;
+  top: 23.5%;
+  width: 6.3%;
 }
 /* starfield — night only */
 .home-hero__stars {
@@ -2883,39 +2901,63 @@ h4 {
   color: var(--white);
 }
 
-/* earnings card */
+/* earnings card (design 512-9713) */
 .earn-card {
   background: var(--card);
   border-radius: 20px;
-  padding: 16px 20px;
+  padding: 6px 18px 12px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 4px;
 }
-.earn-card__total {
+.earn-card__head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
+}
+.earn-card__earned {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.earn-card__label {
   margin: 0;
-  font-size: 15px;
-  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+  color: #a6a6a6;
 }
 .earn-card__amt {
+  margin: 0;
   font-size: 32px;
   font-weight: 500;
+  line-height: 1;
   color: #73c496;
 }
-.earn-card__div {
-  height: 1px;
-  background: #282828;
+.earn-card__ill {
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
+  margin: -10px 0;
+}
+.earn-card__lower {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .earn-card__stats {
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }
 .earn-stat {
   flex: 1 1 0;
   min-width: 0;
+  background: #242424;
+  border-radius: 12px;
+  padding: 10px 14px;
 }
 .earn-stat__val {
   font-size: 20px;
@@ -2924,9 +2966,24 @@ h4 {
   margin: 0;
 }
 .earn-stat__cap {
-  font-size: 13px;
+  font-size: 14px;
   color: #a6a6a6;
   margin: 2px 0 0;
+}
+.earn-card__all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #3aa76d;
+}
+.earn-card__arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 /* recent orders */
