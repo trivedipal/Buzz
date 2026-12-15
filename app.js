@@ -109,30 +109,26 @@
   }
 
   // ---- home: time-of-day sky + prosumer dashboard after trading setup ----
+  // Real time-of-day → sky. Three skies: day (light blue), evening, night.
   function timeOfDay(h) {
-    if (h >= 5 && h < 10) return 'morning';
-    if (h >= 10 && h < 16) return 'day';
-    if (h >= 16 && h < 19) return 'evening';
-    return 'night';
+    if (h >= 5 && h < 17) return 'day'; // light blue, sun on the arc
+    if (h >= 17 && h < 20) return 'evening'; // sunset lavender/rose
+    return 'night'; // dark, starfield
   }
-  // TEMP: pin the home to the evening version for now (per design 333-24149).
-  // Set FORCE_TOD = null to restore the real time-of-day behaviour.
-  const FORCE_TOD = 'evening';
   function applySky() {
     if (!homeScreen) return;
     const h = new Date().getHours();
-    const tod = FORCE_TOD || timeOfDay(h);
-    homeScreen.classList.remove('sky-morning', 'sky-day', 'sky-evening', 'sky-night');
+    const tod = timeOfDay(h);
+    homeScreen.classList.remove('sky-day', 'sky-evening', 'sky-night');
     homeScreen.classList.add('sky-' + tod);
     const weatherLabels = {
-      morning: 'Partially Cloudy',
       day: 'Sunny',
       evening: 'Partially Cloudy',
       night: 'Clear',
     };
     const wl = homeScreen.querySelector('.home-weather span:last-child');
     if (wl) wl.textContent = weatherLabels[tod];
-    const marketOpen = FORCE_TOD ? tod !== 'night' : h >= 6 && h < 18;
+    const marketOpen = h >= 6 && h < 18;
     homeScreen.querySelectorAll('.se__market').forEach((m) => {
       m.innerHTML = marketOpen
         ? '<i class="dot dot--green"></i>Market open till 6 PM'
