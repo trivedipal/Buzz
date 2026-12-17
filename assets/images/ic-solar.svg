@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/solar">
+<path id="Vector" d="M10 13.6C11.9882 13.6 13.6 11.9882 13.6 10C13.6 8.01177 11.9882 6.4 10 6.4C8.01177 6.4 6.4 8.01177 6.4 10C6.4 11.9882 8.01177 13.6 10 13.6Z" fill="#FFC043"/>
+<g id="Group">
+<path id="Vector_2" d="M10 2.5V4" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+<path id="Vector_3" d="M10 16V17.5" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+<path id="Vector_4" d="M2.5 10H4" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+<path id="Vector_5" d="M16 10H17.5" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+<path id="Vector_6" d="M4.7 4.7L5.8 5.8" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+<path id="Vector_7" d="M14.2 14.2L15.3 15.3" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+<path id="Vector_8" d="M4.7 15.3L5.8 14.2" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+<path id="Vector_9" d="M14.2 5.8L15.3 4.7" stroke-width="1.4" stroke-linecap="round" stroke="#FFC043"/>
+</g>
+</g>
+</svg>

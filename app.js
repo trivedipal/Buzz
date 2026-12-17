@@ -104,8 +104,48 @@
   // ---- home: set location → show solar estimate + weather ----
   const useLocation = $('#useLocation');
   const homeScreen = document.querySelector('.screen--home');
+  function resetLocationBtn() {
+    if (!useLocation) return;
+    useLocation.classList.remove('is-loading');
+    useLocation.removeAttribute('aria-busy');
+    useLocation.textContent = 'Use my location';
+  }
   if (useLocation) {
-    useLocation.addEventListener('click', () => homeScreen.classList.add('is-located'));
+    useLocation.addEventListener('click', () => {
+      if (useLocation.classList.contains('is-loading')) return;
+      // show a brief loading spinner in the CTA, then flip the home state
+      useLocation.classList.add('is-loading');
+      useLocation.setAttribute('aria-busy', 'true');
+      useLocation.innerHTML =
+        '<span class="btn-spinner" aria-hidden="true"></span>Finding you…';
+      setTimeout(() => {
+        homeScreen.classList.add('is-located');
+        resetLocationBtn();
+      }, 1300);
+    });
+  }
+
+  // ---- home: role-aware copy (prosumer vs consumer) ----
+  const HOME_COPY = {
+    sell: {
+      lpTitle: "See today's solar forecast",
+      lpSub: "We use your area's weather to estimate what your panels can generate today.",
+      setupTitle: 'Start selling your surplus',
+      role: 'Prosumer',
+    },
+    buy: {
+      lpTitle: 'Find energy near you',
+      lpSub: 'Your area sets your grid price and which solar homes you can buy from.',
+      setupTitle: 'Set up account to start saving',
+      role: 'Consumer',
+    },
+  };
+  function applyHomeCopy() {
+    const c = HOME_COPY[state.role] || HOME_COPY.sell;
+    setText('lpTitle', c.lpTitle);
+    setText('lpSub', c.lpSub);
+    setText('setupTitle', c.setupTitle);
+    setText('setupRole', c.role);
   }
 
   // ---- home: time-of-day sky + prosumer dashboard after trading setup ----
@@ -117,6 +157,9 @@
   }
   function applySky() {
     if (!homeScreen) return;
+    // buyer (consumer) home swaps in the two-home energy-flow illustration + copy
+    homeScreen.classList.toggle('is-buyer', state.role === 'buy');
+    applyHomeCopy();
     const h = new Date().getHours();
     const tod = timeOfDay(h);
     homeScreen.classList.remove('sky-day', 'sky-evening', 'sky-night');
@@ -561,6 +604,7 @@
     document
       .querySelector('.screen--home')
       .classList.remove('is-located', 'is-panelset', 'is-activated');
+    resetLocationBtn();
     if (seNum) seNum.textContent = '≈13';
     resetSolar();
     resetSetup();

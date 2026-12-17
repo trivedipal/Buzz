@@ -753,6 +753,42 @@ h4 {
   height: auto;
   pointer-events: none;
 }
+/* buyer (consumer) illustration — solar home → energy flow → consumer home + EV
+   (design 333-25008). Shown when the user picked "buy" during onboarding. */
+.home-hero__house--buy,
+.home-hero__house--buy-evening {
+  display: none;
+  top: 27.9%; /* 134/480 of the hero */
+  width: 125.1%; /* 487.87/390 — full-bleed, both homes clip at the edges */
+}
+.home-hero__flow {
+  position: absolute;
+  display: none;
+  top: 43.1%; /* 207/480 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 53.9%; /* 210.26/390 — chevron trail, ends tucked behind the homes */
+  height: auto;
+  pointer-events: none;
+}
+.screen--home.is-buyer .home-hero__house--day,
+.screen--home.is-buyer .home-hero__house--evening {
+  display: none;
+}
+/* day/morning buyer illustration (also the default for night) */
+.screen--home.is-buyer .home-hero__house--buy {
+  display: block;
+}
+/* sunset buyer illustration swaps in at evening (design 333-27041) */
+.screen--home.is-buyer.sky-evening .home-hero__house--buy {
+  display: none;
+}
+.screen--home.is-buyer.sky-evening .home-hero__house--buy-evening {
+  display: block;
+}
+.screen--home.is-buyer .home-hero__flow {
+  display: block;
+}
 .home-logo {
   position: absolute;
   top: 54px;
@@ -978,6 +1014,193 @@ h4 {
   font-size: 13px;
   line-height: 1.4;
   color: var(--text-secondary);
+}
+
+/* ── "Use my location" loading state ───────────────────────────── */
+.btn.is-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(0, 0, 0, 0.22);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: btn-spin 0.65s linear infinite;
+}
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Buyer: grid vs BUZZ savings card (consumer located state) ──── */
+.save-card {
+  display: none;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 20px 16px;
+  flex-direction: column;
+  gap: 14px;
+}
+/* buyer swaps the seller's solar estimate / market card / dashboard for
+   the consumer savings card + buyer dashboard (designs 333-25284, 333-27041) */
+.screen--home.is-buyer .solar-estimate,
+.screen--home.is-buyer .mkt-card,
+.screen--home.is-buyer .home-pro {
+  display: none;
+}
+.screen--home.is-buyer.is-located .save-card {
+  display: flex;
+}
+/* buyer dashboard (best deal + savings + recent requests) once activated */
+.home-buyer-pro {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.screen--home.is-buyer.is-activated .home-buyer-pro {
+  display: flex;
+}
+/* best-deal card: seller sub-row + green potential saving (reuses .fc-card) */
+.deal-card__seller {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.deal-card__sellertxt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.deal-card__sellername {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--white);
+  margin: 0;
+}
+.deal-card__sellersub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 2px 0 0;
+}
+.deal-card__solar {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+/* dashed divider to match design (Figma "Divider" dotted line) */
+.deal-card__div {
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.22) 0 4px,
+    transparent 4px 9px
+  );
+}
+.fc-stat__val--green {
+  color: #73c496;
+}
+/* buyer order rows: incoming (down-left) arrow + blue "bought" icon chip */
+.home-buyer-pro .ord-row__ic svg {
+  transform: rotate(180deg);
+}
+.ord-row__ic--blue {
+  background: #102c60;
+}
+.ord-chip--matched {
+  background: #102c60;
+  color: #a0bff9;
+}
+.save-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.save-card__title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+}
+.save-card__badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: #73c496;
+  background: rgba(115, 196, 150, 0.15);
+  border-radius: 10px;
+  padding: 3px 8px;
+}
+.save-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.save-row__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.save-row__name {
+  color: var(--text-secondary);
+}
+.save-row__price {
+  font-weight: 500;
+  color: var(--white);
+}
+.save-row__price--blue {
+  color: #276ef1;
+}
+.save-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.save-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.save-bar__fill--grid {
+  width: 100%;
+  background: rgba(143, 143, 143, 0.7);
+}
+.save-bar__fill--buzz {
+  width: 85%;
+  background: linear-gradient(to right, #163f8b, #276ef1);
+}
+.save-card__result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.save-card__save {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.save-card__save b {
+  font-weight: 500;
+  color: #73c496;
+}
+.save-card__link {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #276ef1;
 }
 
 /* Today's market */

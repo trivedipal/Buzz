@@ -266,8 +266,11 @@
             <div class="home-hero__stars" aria-hidden="true"></div>
             <img class="home-hero__suntraj" src="assets/images/home-suntraj.svg" alt="" />
             <span class="home-hero__sun" aria-hidden="true"></span>
+            <img class="home-hero__flow" src="assets/images/home-buy-flow.svg" alt="" aria-hidden="true" />
             <img class="home-hero__house home-hero__house--day" src="assets/images/home-house.png" alt="" />
             <img class="home-hero__house home-hero__house--evening" src="assets/images/home-house-evening.png" alt="" />
+            <img class="home-hero__house home-hero__house--buy" src="assets/images/home-buy.png" alt="" />
+            <img class="home-hero__house home-hero__house--buy-evening" src="assets/images/home-buy-evening.png" alt="" />
             <div class="home-logo" id="homeLogo" role="button" tabindex="0" aria-label="Open buzz stories">
               <img class="home-logo__ring" src="assets/images/logo-ring.svg" alt="" />
               <img class="home-logo__disc" src="assets/images/logo-disc.svg" alt="" />
@@ -286,8 +289,8 @@
               <div class="lp-card__row">
                 <img class="lp-card__icon" src="assets/images/ic-sun.svg" alt="" />
                 <div class="lp-card__txt">
-                  <p class="lp-card__title">See today's solar forecast</p>
-                  <p class="lp-card__sub">We use your area's weather to estimate what your panels can generate today.</p>
+                  <p class="lp-card__title" id="lpTitle">See today's solar forecast</p>
+                  <p class="lp-card__sub" id="lpSub">We use your area's weather to estimate what your panels can generate today.</p>
                 </div>
               </div>
               <button class="btn btn--primary" id="useLocation" type="button">Use my location</button>
@@ -313,6 +316,132 @@
                 <span>Add your panel size</span>
               </button>
               <p class="se__market"><i class="dot dot--green"></i>Market open till 6 PM</p>
+            </div>
+
+            <!-- Buyer: grid vs BUZZ savings (replaces the location prompt once set) -->
+            <div class="save-card">
+              <div class="save-card__head">
+                <p class="save-card__title">Save on every unit</p>
+                <span class="save-card__badge">15% cheaper</span>
+              </div>
+              <div class="save-row">
+                <div class="save-row__top">
+                  <span class="save-row__name">Grid electricity</span>
+                  <span class="save-row__price">₹9.20/unit</span>
+                </div>
+                <div class="save-bar"><i class="save-bar__fill save-bar__fill--grid"></i></div>
+              </div>
+              <div class="save-row">
+                <div class="save-row__top">
+                  <span class="save-row__name">BUZZ (today's avg. price)</span>
+                  <span class="save-row__price save-row__price--blue">₹7.80/unit</span>
+                </div>
+                <div class="save-bar"><i class="save-bar__fill save-bar__fill--buzz"></i></div>
+              </div>
+              <div class="save-card__result">
+                <p class="save-card__save">Save up to <b>₹1.40</b> on every unit</p>
+                <span class="save-card__link">View market →</span>
+              </div>
+            </div>
+
+            <!-- Buyer dashboard (after consumer trading account is activated) -->
+            <div class="home-buyer-pro">
+              <!-- Tomorrow's best deal -->
+              <div class="fc-card deal-card">
+                <svg class="fc-card__stroke" viewBox="0 0 342 263" preserveAspectRatio="none" aria-hidden="true"><rect x="0.75" y="0.75" width="340.5" height="261.5" rx="19.25" ry="19.25" /></svg>
+                <div class="fc-card__head">
+                  <span class="fc-card__label">TOMORROW'S BEST DEAL</span>
+                  <span class="fc-chip"><img class="fc-chip__ic" src="assets/images/ic-ai-dots.svg" alt="" />AI-suggested</span>
+                </div>
+                <div class="deal-card__seller">
+                  <div class="deal-card__sellertxt">
+                    <p class="deal-card__sellername">Anita R. · Rooftop solar</p>
+                    <p class="deal-card__sellersub">TPDDL · Delivers 10 AM – 2 PM</p>
+                  </div>
+                  <img class="deal-card__solar" src="assets/images/ic-solar.svg" alt="" />
+                </div>
+                <div class="fc-card__row">
+                  <div class="fc-stat">
+                    <p class="fc-stat__val">5.2<span class="fc-stat__u">units</span></p>
+                    <p class="fc-stat__cap">Available to buy</p>
+                  </div>
+                  <div class="fc-stat fc-stat--end">
+                    <p class="fc-stat__val fc-stat__val--green">₹42</p>
+                    <p class="fc-stat__cap">Potential saving</p>
+                  </div>
+                </div>
+                <div class="deal-card__div"></div>
+                <div class="fc-card__price">
+                  <span class="fc-card__pricecap">Price per unit</span>
+                  <span class="fc-card__priceval">₹7.80/unit</span>
+                </div>
+                <button class="btn btn--primary" type="button">Request energy</button>
+              </div>
+
+              <!-- Savings -->
+              <div class="pro-sec">
+                <p class="pro-sec__label">Savings</p>
+                <div class="earn-card">
+                  <div class="earn-card__head">
+                    <div class="earn-card__earned">
+                      <p class="earn-card__label">Saved in November</p>
+                      <p class="earn-card__amt">₹734</p>
+                    </div>
+                    <img class="earn-card__ill" src="assets/images/earn-rewards.svg" alt="" />
+                  </div>
+                  <div class="earn-card__lower">
+                    <div class="earn-card__stats">
+                      <div class="earn-stat"><p class="earn-stat__val">86</p><p class="earn-stat__cap">Units bought</p></div>
+                      <div class="earn-stat"><p class="earn-stat__val">08</p><p class="earn-stat__cap">Trades</p></div>
+                    </div>
+                    <span class="earn-card__all">See all savings
+                      <svg class="earn-card__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3.332 8H12.665" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M8 3.332 12.667 7.999 8 12.665" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent energy requests -->
+              <div class="pro-sec">
+                <div class="pro-sec__head">
+                  <p class="pro-sec__label">Recent energy requests</p>
+                  <span class="pro-sec__link">View All</span>
+                </div>
+                <div class="ord-card">
+                  <div class="ord-row">
+                    <span class="ord-row__ic"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Requested 5 units</p><p class="ord-row__d">Tomorrow · 10 AM – 2 PM</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt">~₹38</p><span class="ord-chip ord-chip--matched">Matched</span></div>
+                  </div>
+                  <div class="ord-row__div"></div>
+                  <div class="ord-row">
+                    <span class="ord-row__ic ord-row__ic--blue"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Bought 4.2 units</p><p class="ord-row__d">Today</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt ord-row__amt--green">+₹31</p><span class="ord-chip ord-chip--done">Completed</span></div>
+                  </div>
+                  <div class="ord-row__div"></div>
+                  <div class="ord-row">
+                    <span class="ord-row__ic ord-row__ic--blue"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Bought 6.0 units</p><p class="ord-row__d">Yesterday</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt ord-row__amt--green">+₹44</p><span class="ord-chip ord-chip--done">Completed</span></div>
+                  </div>
+                  <div class="ord-row__div"></div>
+                  <div class="ord-row">
+                    <span class="ord-row__ic ord-row__ic--blue"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Bought 3.5 units</p><p class="ord-row__d">9 Nov</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt ord-row__amt--green">+₹26</p><span class="ord-chip ord-chip--done">Completed</span></div>
+                  </div>
+                  <div class="ord-row__div"></div>
+                  <div class="ord-row">
+                    <span class="ord-row__ic ord-row__ic--blue"><svg class="icon icon--20"><use href="#i-arrow-ur" /></svg></span>
+                    <div class="ord-row__txt"><p class="ord-row__t">Bought 5.0 units</p><p class="ord-row__d">8 Nov</p></div>
+                    <div class="ord-row__out"><p class="ord-row__amt ord-row__amt--green">+₹37</p><span class="ord-chip ord-chip--done">Completed</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Prosumer dashboard (after trading account is activated) -->
@@ -429,7 +558,7 @@
             <!-- Setup checklist -->
             <div class="setup-card">
               <div class="setup-card__head">
-                <span class="setup-card__title">Start selling your surplus</span>
+                <span class="setup-card__title" id="setupTitle">Start selling your surplus</span>
                 <span class="setup-card__count">1 of 3</span>
               </div>
               <div class="setup-card__progress">
@@ -440,7 +569,7 @@
                   <img class="step__done" src="assets/images/ic-done.svg" alt="done" />
                   <div class="step__txt">
                     <p class="step__t step__t--muted">Choose your role</p>
-                    <p class="step__s">Prosumer</p>
+                    <p class="step__s" id="setupRole">Prosumer</p>
                   </div>
                 </div>
                 <div class="step">
