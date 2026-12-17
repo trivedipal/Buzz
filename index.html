@@ -233,7 +233,7 @@
                 </span>
                 <img class="card__img" src="assets/images/illus-buy.png" alt="" />
               </button>
-              <button class="card" data-card="both" type="button">
+              <button class="card" data-card="both" type="button" disabled aria-disabled="true">
                 <span class="card__text">
                   <span class="card__title">Both</span>
                   <span class="card__desc">Balance your energy needs by buying when you need it and selling your excess.</span>
@@ -606,7 +606,7 @@
           <button class="navitem is-active" type="button" data-nav="home">
             <img src="assets/images/nav-house.svg" alt="" /><span>Home</span>
           </button>
-          <button class="navitem" type="button">
+          <button class="navitem" type="button" data-nav="market">
             <img src="assets/images/nav-cart.svg" alt="" /><span>Market</span>
           </button>
           <button class="navitem" type="button">
@@ -683,7 +683,7 @@
           <button class="navitem" type="button" data-nav="home">
             <img src="assets/images/nav-house-line.svg" alt="" /><span>Home</span>
           </button>
-          <button class="navitem" type="button">
+          <button class="navitem" type="button" data-nav="market">
             <img src="assets/images/nav-cart.svg" alt="" /><span>Market</span>
           </button>
           <button class="navitem" type="button">
@@ -691,6 +691,145 @@
           </button>
           <button class="navitem is-active" type="button" data-nav="profile">
             <img src="assets/images/nav-user-fill.svg" alt="" /><span>Profile</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ===== Market ===== -->
+      <section class="screen screen--market" data-screen="market">
+        <div class="market-content">
+          <!-- title -->
+          <div class="mk-title">
+            <h1 class="mk-title__h">Market</h1>
+            <p class="mk-title__status"><i class="dot dot--green"></i>Open till 6 PM · Trading for tomorrow</p>
+          </div>
+
+          <!-- buy / sell toggle -->
+          <div class="mk-toggle">
+            <button class="mk-toggle__opt is-selected" type="button">Buy energy</button>
+            <button class="mk-toggle__opt" type="button">Sell energy</button>
+          </div>
+
+          <!-- count + sort -->
+          <div class="mk-filter">
+            <span class="mk-filter__count">18 solar homes near you</span>
+            <span class="mk-filter__sort">Best price
+              <svg class="mk-caret" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+            </span>
+          </div>
+
+          <!-- seller cards -->
+          <div class="mk-sellers">
+            <div class="sl-card">
+              <div class="sl-card__top">
+                <span class="sl-avatar">MS</span>
+                <div class="sl-info">
+                  <div class="sl-name"><span class="sl-name__t">Meera S.</span><span class="sl-badge">Lowest price</span></div>
+                  <p class="sl-sub">TPDDL</p>
+                </div>
+                <div class="sl-price">
+                  <p class="sl-price__rate">₹7.45<span class="sl-price__u">/unit</span></p>
+                  <p class="sl-price__grid">₹1.55 less than grid</p>
+                </div>
+              </div>
+              <div class="sl-card__details">
+                <span class="sl-pill">6.4 units</span>
+                <span class="sl-pill">9 AM – 1 PM</span>
+                <span class="sl-spacer"></span>
+                <button class="sl-buy" type="button">Buy</button>
+              </div>
+            </div>
+
+            <div class="sl-card">
+              <div class="sl-card__top">
+                <span class="sl-avatar">RM</span>
+                <div class="sl-info">
+                  <div class="sl-name"><span class="sl-name__t">Rohan M.</span></div>
+                  <p class="sl-sub">TPDDL</p>
+                </div>
+                <div class="sl-price">
+                  <p class="sl-price__rate">₹7.70<span class="sl-price__u">/unit</span></p>
+                  <p class="sl-price__grid">₹1.30 less than grid</p>
+                </div>
+              </div>
+              <div class="sl-card__details">
+                <span class="sl-pill">8.5 units</span>
+                <span class="sl-pill">10 AM – 2 PM</span>
+                <span class="sl-spacer"></span>
+                <button class="sl-buy" type="button">Buy</button>
+              </div>
+            </div>
+
+            <div class="sl-card">
+              <div class="sl-card__top">
+                <span class="sl-avatar">KP</span>
+                <div class="sl-info">
+                  <div class="sl-name"><span class="sl-name__t">Kavya P.</span></div>
+                  <p class="sl-sub">TPDDL</p>
+                </div>
+                <div class="sl-price">
+                  <p class="sl-price__rate">₹7.95<span class="sl-price__u">/unit</span></p>
+                  <p class="sl-price__grid">₹1.05 less than grid</p>
+                </div>
+              </div>
+              <div class="sl-card__details">
+                <span class="sl-pill">4.8 units</span>
+                <span class="sl-pill">11 AM – 3 PM</span>
+                <span class="sl-spacer"></span>
+                <button class="sl-buy" type="button">Buy</button>
+              </div>
+            </div>
+
+            <div class="sl-card">
+              <div class="sl-card__top">
+                <span class="sl-avatar">AV</span>
+                <div class="sl-info">
+                  <div class="sl-name"><span class="sl-name__t">Arjun V.</span></div>
+                  <p class="sl-sub">TPDDL</p>
+                </div>
+                <div class="sl-price">
+                  <p class="sl-price__rate">₹8.25<span class="sl-price__u">/unit</span></p>
+                  <p class="sl-price__grid">₹0.75 less than grid</p>
+                </div>
+              </div>
+              <div class="sl-card__details">
+                <span class="sl-pill">7.2 units</span>
+                <span class="sl-pill">12 PM – 4 PM</span>
+                <span class="sl-spacer"></span>
+                <button class="sl-buy" type="button">Buy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- view more -->
+          <button class="mk-more" type="button">View More
+            <svg class="mk-caret mk-caret--16" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+          </button>
+
+          <!-- buying preferences -->
+          <button class="mk-pref" type="button">
+            <img class="mk-pref__ic" src="assets/images/ic-sliders.svg" alt="" />
+            <span class="mk-pref__txt">
+              <span class="mk-pref__t">Set buying preferences</span>
+              <span class="mk-pref__s">Max price, time window and auto-buy</span>
+            </span>
+            <svg class="mk-pref__chev" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+          </button>
+        </div>
+
+        <!-- bottom nav -->
+        <nav class="home-nav market-nav">
+          <button class="navitem" type="button" data-nav="home">
+            <img src="assets/images/nav-house-line.svg" alt="" /><span>Home</span>
+          </button>
+          <button class="navitem is-active" type="button" data-nav="market">
+            <img src="assets/images/nav-cart-fill.svg" alt="" /><span>Market</span>
+          </button>
+          <button class="navitem" type="button">
+            <img src="assets/images/nav-receipt.svg" alt="" /><span>Orders</span>
+          </button>
+          <button class="navitem" type="button" data-nav="profile">
+            <img src="assets/images/nav-user.svg" alt="" /><span>Profile</span>
           </button>
         </nav>
       </section>

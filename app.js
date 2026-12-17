@@ -531,6 +531,14 @@
     });
   });
 
+  // ---- market: buy/sell segmented toggle ----
+  document.querySelectorAll('.mk-toggle__opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.mk-toggle__opt').forEach((o) => o.classList.remove('is-selected'));
+      opt.classList.add('is-selected');
+    });
+  });
+
   // ---- bottom sheets ----
   const sheetLayer = $('#sheetLayer');
   const SHEET_IDS = ['sheet-options', 'sheet-language', 'sheet-confirm', 'sheet-provider', 'sheet-upload'];
